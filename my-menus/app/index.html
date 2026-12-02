@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Menus</title>
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>My Menus</h1>
+    <label class="sr" for="pick">Restaurant</label>
+    <select id="pick"></select>
+    <p id="meta" class="meta"></p>
+    <p id="note" class="meta"></p>
+  </header>
+
+  <main>
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search this menu" autocomplete="off">
+      <button id="addBtn" class="btn primary" type="button">+ Add dish</button>
+    </div>
+    <div id="menu"></div>
+  </main>
+
+  <footer class="foot">
+    <span id="status"></span>
+    <button id="exportBtn" class="btn" type="button">Download JSON</button>
+    <button id="resetBtn" class="btn ghost" type="button">Reset to built-in menus</button>
+  </footer>
+
+  <dialog id="dlg">
+    <form id="form" method="dialog">
+      <h2>Add a dish</h2>
+      <p class="meta dark" id="formFor"></p>
+
+      <label>Section
+        <select id="fSection" required></select>
+      </label>
+      <div id="newSection" hidden>
+        <label>New section name <input id="fSecName" maxlength="40"></label>
+        <label>Category <select id="fSecCat"></select></label>
+      </div>
+
+      <label>Dish name <input id="fName" required maxlength="80"></label>
+      <label>Price (MVR) <input id="fPrice" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+      <label>Description <textarea id="fDesc" rows="2" maxlength="300"></textarea></label>
+      <label>Ingredients <small>(comma separated)</small> <input id="fIng" maxlength="300"></label>
+
+      <fieldset>
+        <legend>Contains</legend>
+        <div id="fAl" class="checks"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Diet</legend>
+        <div id="fDt" class="checks"></div>
+      </fieldset>
+
+      <p id="formErr" class="err" hidden></p>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="cancelBtn">Cancel</button>
+        <button class="btn primary" type="submit" id="saveBtn">Save dish</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
