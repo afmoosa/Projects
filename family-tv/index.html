@@ -69,18 +69,31 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Ne
 #pst{margin:0;font-size:1.05em;color:rgba(255,255,255,.55);min-height:1.4em}
 #lmsg{margin:0;font-size:1.15em;color:#f3d57c;min-height:1.4em}
 .rem{font-size:1.05em;color:rgba(255,255,255,.7);display:flex;gap:.5em;align-items:center}.rem input{width:1.2em;height:1.2em}
+/* new features */
+.tvst{display:block;font-style:normal;font-size:.85em;font-weight:700;color:#f3d57c}
+.tvpk{margin-top:.7em;display:flex;align-items:center;gap:.7em;font-weight:600;font-size:.95em;color:rgba(0,0,0,.7)}.tvpk b{flex:1;height:.45em;border-radius:.3em;background:rgba(0,0,0,.15);overflow:hidden}.tvpk i{display:block;height:100%;background:#0b0b0d;border-radius:.3em}
+.note{color:#1d1d1f;border-radius:.4em .4em .9em .4em;padding:.45em .7em;margin-bottom:.45em;font-weight:600;font-size:1.02em;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.note small{font-weight:500;opacity:.6;margin-left:.4em}
+.r.bl .t::before{background:#f3d57c}.r.bl.late .t b{color:#ff8a80}
+.meal{display:flex;gap:1.2em;margin:-.2em 0 .4em;font-size:.95em;color:rgba(255,255,255,.65);white-space:nowrap;overflow:hidden}.meal span{overflow:hidden;text-overflow:ellipsis;min-width:0}.meal b{color:#fff}
+.meals{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35em;margin-top:.5em}.meals:empty{display:none}
+.md{background:rgba(255,255,255,.05);border-radius:.7em;padding:.35em .5em;min-width:0}.md b{display:block;font-size:.7em;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.04em}.md span{display:block;font-size:.78em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.md.now{background:rgba(216,182,90,.2)}
+.hr{display:flex;align-items:flex-end;gap:1.6em}
+#wx{display:flex;align-items:center;gap:.5em;margin-bottom:.35em}#wx:empty{display:none}#wx .wi{font-size:2.6em;line-height:1}#wx b{font-size:2.2em;font-weight:300;letter-spacing:-.03em}#wx small{display:block;font-size:.9em;color:rgba(255,255,255,.55);line-height:1.35}
+#night{position:fixed;inset:0;z-index:8;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1em;cursor:none}
+#nclk{font-size:9em;font-weight:200;color:rgba(255,255,255,.28);letter-spacing:-.04em;display:flex;align-items:baseline;gap:.1em}#nclk small{font-size:.25em;color:rgba(216,182,90,.35)}#nnext{font-size:1.4em;color:rgba(255,255,255,.22)}#nwx{font-size:1.2em;color:rgba(255,255,255,.2)}
 @media (max-aspect-ratio:4/3){body{font-size:14px;overflow:auto}html,body{overflow:auto}#app{position:static;min-height:100%}.tvg{grid-template-columns:1fr}.ph{width:56px;height:56px;font-size:22px}#pcode{font-size:44px}}
 </style></head>
 <body>
 <div id="app" hidden>
-  <div class="tvhead"><div class="tvhl"><span class="brand">Family wall</span><h1 id="hi">Good evening</h1><span id="dte"></span></div><b id="clk"></b></div>
+  <div class="tvhead"><div class="tvhl"><span class="brand">Family wall</span><h1 id="hi">Good evening</h1><span id="dte"></span></div><div class="hr"><div id="wx"></div><b id="clk"></b></div></div>
   <div class="tvg">
     <div class="col"><div class="card fam" id="fam" tabindex="0"></div><div class="card" id="trip" tabindex="0"></div><div class="card" id="bd" tabindex="0"></div></div>
-    <div class="col"><div class="card month" tabindex="0"><h2 id="mt"></h2><div class="cal" id="cal"></div></div></div>
+    <div class="col"><div class="card month" tabindex="0"><h2 id="mt"></h2><div class="cal" id="cal"></div><div class="meals" id="meals"></div></div></div>
     <div class="col"><div class="card" id="today" tabindex="0"></div><div class="card" id="week" tabindex="0"></div><div class="card split" tabindex="0"><div id="shop"></div><div id="kit"></div></div></div>
   </div>
   <div class="foot"><span id="upd"></span><button class="btn" id="switch">🔒 Lock / switch profile</button></div>
 </div>
+<div id="night" hidden><b id="nclk"></b><span id="nnext"></span><span id="nwx"></span></div>
 <div id="lock">
   <div class="lk">
     <div class="brand" style="font-size:1.2em">Family wall</div>
@@ -387,6 +400,96 @@ function row(i, day) {
   const d = pd(i.date);
   return '<div class="r" style="--c:' + colorOf(i) + '"><span class="t">' + (day ? "<b>" + DOW[d.getDay()] + " " + d.getDate() + "</b>" : "") + (i.ad ? i.k === "t" ? "Trip" : "All day" : t12(i.s)) + '</span><span class="n">' + esc(i.t) + "</span>" + who(i) + "</div>";
 }
+const NCOLD = { y: "#fff3b0", p: "#ffd6e0", b: "#d6e8ff", g: "#d9f5dd" };
+function kidLine(D, id) {
+  const k = (D.kids || []).find((x) => x.w === id);
+  return k ? '<em class="tvst">\u2B50 ' + k.st + (k.n ? " \xB7 " + k.dn + "/" + k.n : "") + "</em>" : "";
+}
+function packLine(D) {
+  const p = D.pack;
+  if (!p) return "";
+  return '<div class="tvpk"><span>\u{1F9F3} ' + p.dn + " of " + p.n + ' packed</span><b><i style="width:' + Math.round(p.dn / p.n * 100) + '%"></i></b></div>';
+}
+function rel(ds, t0) {
+  const dd = Math.round((pd(ds) - t0) / 864e5);
+  return dd < 0 ? -dd + " day" + (dd === -1 ? "" : "s") + " late" : dd === 0 ? "Today" : dd === 1 ? "Tomorrow" : "in " + dd + " days";
+}
+function board(D, its, t0) {
+  const notes = (D.notes || []).slice(0, 2), bills = (D.bills || []).slice(0, notes.length >= 2 ? 1 : 2), room = Math.max(0, 3 - notes.length - bills.length), bds = its.filter((i) => i.b).slice(0, room);
+  const h = "<h3>\u{1F4CC} Board</h3>" + notes.map((n) => '<div class="note" style="background:' + (NCOLD[n.c] || NCOLD.y) + '">' + esc(n.t) + (MM[n.f] ? "<small>\u2014 " + esc(MM[n.f].n) + "</small>" : "") + "</div>").join("") + bills.map((b) => {
+    const d = pd(b.d);
+    return '<div class="r bl' + (b.d < ymd(t0) ? " late" : "") + '"><span class="t"><b>' + d.getDate() + " " + MON[d.getMonth()].slice(0, 3) + "</b>" + rel(b.d, t0) + '</span><span class="n">' + esc(b.ic) + " " + esc(b.t) + " due</span></div>";
+  }).join("") + bds.map((i) => {
+    const d = pd(i.date);
+    return '<div class="r" style="--c:var(--gold)"><span class="t"><b>' + d.getDate() + " " + MON[d.getMonth()].slice(0, 3) + "</b>" + rel(i.date, t0) + '</span><span class="n">' + esc(i.t) + "</span></div>";
+  }).join("");
+  return notes.length || bills.length || bds.length ? h : h + '<p class="mut">Nothing on the board</p>';
+}
+function mealToday(D, ts) {
+  const m = (D.meals || {})[ts];
+  if (!m) return "";
+  return '<div class="meal">' + (m.l ? "<span>\u{1F37D} <b>" + esc(m.l) + "</b></span>" : "") + (m.d ? "<span>\u{1F319} <b>" + esc(m.d) + "</b></span>" : "") + "</div>";
+}
+function mealsWeek(D, t0) {
+  const ws = sow(t0), M_ = D.meals || {}, ts = ymd(t0), days = [0, 1, 2, 3, 4, 5, 6].map((k) => addD(ws, k));
+  if (!days.some((d) => M_[ymd(d)])) return "";
+  return days.map((d) => {
+    const m = M_[ymd(d)] || {};
+    return '<div class="md' + (ymd(d) === ts ? " now" : "") + '"><b>' + DOW[d.getDay()] + "</b><span>" + esc(m.d || m.l || "\u2014") + "</span></div>";
+  }).join("");
+}
+function inNight(n, now) {
+  if (!n || !n.on) return false;
+  const m = now.getHours() * 60 + now.getMinutes(), p = (s) => {
+    const a2 = String(s || "0:0").split(":").map(Number);
+    return a2[0] * 60 + (a2[1] || 0);
+  }, a = p(n.from), b = p(n.to);
+  if (a === b) return false;
+  return a < b ? m >= a && m < b : m >= a || m < b;
+}
+let wake = 0;
+function nightTick() {
+  const ov = $("night");
+  const now = /* @__PURE__ */ new Date();
+  const on = !!SNAP && !$("app").hidden && inNight(SNAP.night, now) && Date.now() > wake;
+  if (!on) {
+    ov.hidden = true;
+    return;
+  }
+  ov.hidden = false;
+  $("nclk").innerHTML = clock(now);
+  const tm = ymd(addD(today0(), now.getHours() < 12 ? 0 : 1)), f = items().filter((i) => i.date === tm && !i.b && !i.h && !i.ad).sort((a, b) => (a.s || "").localeCompare(b.s || ""))[0];
+  $("nnext").textContent = f ? (now.getHours() < 12 ? "Today" : "Tomorrow") + " \xB7 " + t12(f.s) + " " + f.t.replace(/^📅 /, "") : "Good night";
+  $("nwx").textContent = WX ? WX.ic + " " + WX.t + "\xB0" : "";
+}
+["keydown", "click", "pointermove"].forEach((ev) => document.addEventListener(ev, () => {
+  if (!$("night").hidden) {
+    wake = Date.now() + 12e4;
+    nightTick();
+  }
+}, true));
+setInterval(nightTick, 5e3);
+let WX = null;
+const WMO = (c) => c === 0 ? ["\u2600\uFE0F", "Clear"] : c <= 2 ? ["\u{1F324}\uFE0F", "Partly cloudy"] : c === 3 ? ["\u2601\uFE0F", "Cloudy"] : c <= 48 ? ["\u{1F32B}\uFE0F", "Foggy"] : c <= 57 ? ["\u{1F326}\uFE0F", "Drizzle"] : c <= 67 ? ["\u{1F327}\uFE0F", "Rain"] : c <= 77 ? ["\u{1F328}\uFE0F", "Snow"] : c <= 82 ? ["\u{1F326}\uFE0F", "Showers"] : ["\u26C8\uFE0F", "Thunderstorms"];
+async function getWx() {
+  try {
+    const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=4.1755&longitude=73.5093&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1", { cache: "no-store" });
+    const j = await r.json();
+    const w = WMO(j.current.weather_code);
+    WX = { ic: w[0], d: w[1], t: Math.round(j.current.temperature_2m), hi: Math.round(j.daily.temperature_2m_max[0]), lo: Math.round(j.daily.temperature_2m_min[0]), rain: j.daily.precipitation_probability_max[0] };
+    paintWx();
+  } catch (e) {
+  }
+}
+function paintWx() {
+  if (!WX) {
+    $("wx").innerHTML = "";
+    return;
+  }
+  $("wx").innerHTML = '<span class="wi">' + WX.ic + "</span><div><b>" + WX.t + "\xB0</b><small>" + esc(WX.d) + " \xB7 H " + WX.hi + "\xB0 L " + WX.lo + "\xB0" + (WX.rain != null ? " \xB7 \u{1F4A7} " + WX.rain + "%" : "") + "<br>Mal\xE9</small></div>";
+}
+getWx();
+setInterval(getWx, 15 * 6e4);
 function clock(d) {
   let h = d.getHours();
   return (h % 12 || 12) + ":" + pad(d.getMinutes()) + "<small>" + (h < 12 ? "AM" : "PM") + "</small>";
@@ -405,18 +508,14 @@ function render() {
   $("fam").innerHTML = fam.map((m) => {
     const l = todayI.filter((i) => !i.h && i.k !== "t" && !i.b && (i.w.indexOf(m.id) >= 0 || i.w.indexOf("all") >= 0));
     const nx = l.filter((i) => i.ad || !i.e || i.e >= nowS)[0];
-    return '<div class="mem"><span class="ph" style="--c:' + m.c + '">' + m.n[0] + "</span><b>" + m.n + "</b><span>" + (nx ? esc((nx.ad ? "" : t12(nx.s) + " ") + nx.t.replace(/^📅 /, "")) : "Free today") + "</span></div>";
+    return '<div class="mem"><span class="ph" style="--c:' + m.c + '">' + m.n[0] + "</span><b>" + m.n + "</b>" + kidLine(D, m.id) + "<span>" + (nx ? esc((nx.ad ? "" : t12(nx.s) + " ") + nx.t.replace(/^📅 /, "")) : "Free today") + "</span></div>";
   }).join("");
   const up = D.trip;
   if (up && pd(up.e) >= t0) {
     const s = pd(up.s), e = pd(up.e), dd = Math.round((s - t0) / 864e5);
-    $("trip").innerHTML = '<h3>\u2708\uFE0F Next trip</h3><div class="trip"><span class="fl">' + esc(up.f) + "</span><div><b>" + esc(up.n) + "</b><span>" + s.getDate() + " " + MON[s.getMonth()].slice(0, 3) + " \u2013 " + e.getDate() + " " + MON[e.getMonth()].slice(0, 3) + " " + e.getFullYear() + "</span></div><em>" + (s <= t0 ? "Now" : dd === 1 ? "Tomorrow" : dd + "<small>days</small>") + "</em></div>";
+    $("trip").innerHTML = '<h3>\u2708\uFE0F Next trip</h3><div class="trip"><span class="fl">' + esc(up.f) + "</span><div><b>" + esc(up.n) + "</b><span>" + s.getDate() + " " + MON[s.getMonth()].slice(0, 3) + " \u2013 " + e.getDate() + " " + MON[e.getMonth()].slice(0, 3) + " " + e.getFullYear() + "</span></div><em>" + (s <= t0 ? "Now" : dd === 1 ? "Tomorrow" : dd + "<small>days</small>") + "</em></div>" + packLine(D);
   } else $("trip").innerHTML = '<h3>\u2708\uFE0F Next trip</h3><p class="mut" style="color:rgba(0,0,0,.55)">No trip planned yet</p>';
-  const bds = its.filter((i) => i.b).slice(0, 6);
-  $("bd").innerHTML = "<h3>\u{1F382} Birthdays coming up</h3>" + (bds.length ? bds.map((i) => {
-    const d = pd(i.date), dd = Math.round((d - t0) / 864e5);
-    return '<div class="r" style="--c:var(--gold)"><span class="t"><b>' + d.getDate() + " " + MON[d.getMonth()].slice(0, 3) + "</b>" + (dd === 0 ? "Today!" : dd === 1 ? "Tomorrow" : "in " + dd + " days") + '</span><span class="n">' + esc(i.t.replace(/^🎂 /, "")) + "</span></div>";
-  }).join("") : '<p class="mut">' + (D.ppl ? "None in the next 2 months" : "Unlock the family on the wall to show birthdays") + "</p>");
+  $("bd").innerHTML = board(D, its, t0);
   const f = new Date(t0.getFullYear(), t0.getMonth(), 1), a = sow(f), mi = win(a, addD(a, 42)), by = {};
   mi.forEach((i) => (by[i.date] = by[i.date] || []).push(i));
   $("mt").textContent = MON[f.getMonth()] + " " + f.getFullYear();
@@ -426,7 +525,8 @@ function render() {
     c += '<div class="tc' + (d.getMonth() !== f.getMonth() ? " out" : "") + (s === ts ? " now" : "") + (tr ? " tr" : "") + (l.some((i) => i.h) ? " hol" : "") + '"><span class="dn">' + d.getDate() + "</span>" + (tr ? '<span class="tb">' + esc(tr.tf || "") + " " + esc(tr.tn || "") + "</span>" : "") + ev.slice(0, 2).map((i) => '<span class="te" style="--c:' + colorOf(i) + '">' + esc(i.t.replace(/^📅 /, "")) + "</span>").join("") + (ev.length > 2 ? '<span class="tm">+' + (ev.length - 2) + " more</span>" : "") + "</div>";
   }
   $("cal").innerHTML = c;
-  $("today").innerHTML = "<h3>Today</h3>" + (todayI.filter((i) => !i.b).slice(0, 3).map((i) => row(i, false)).join("") || '<p class="mut">Nothing on today</p>');
+  $("meals").innerHTML = mealsWeek(D, t0);
+  $("today").innerHTML = "<h3>Today</h3>" + mealToday(D, ts) + (todayI.filter((i) => !i.b).slice(0, (D.meals || {})[ts] ? 2 : 3).map((i) => row(i, false)).join("") || '<p class="mut">Nothing on today</p>');
   const seen = {};
   const wk = its.filter((i) => !i.b && i.date > ts && i.date <= ymd(addD(t0, 7))).filter((i) => {
     if (i.k !== "t") return true;
