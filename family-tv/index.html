@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family wall · TV</title>
+<meta name="theme-color" content="#000">
+<style>
+:root{--okko:#2f62d6;--hamda:#cf4a77;--luai:#1f9a66;--isra:#7d4fd0;--all:#c9a227;--hol:#8b93a8;--gold:#d8b65a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Roboto,Arial,sans-serif;font-size:clamp(12px,1.06vw,44px);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:2.4vw 3vw 1.4vw;transition:transform 1s}
+#app::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 35% at 12% 8%,rgba(216,182,90,.22),transparent 70%),radial-gradient(45% 40% at 92% 100%,rgba(216,182,90,.10),transparent 70%);pointer-events:none}
+#app>*{position:relative}
+[hidden]{display:none!important}
+.tvhead{display:flex;align-items:flex-end;justify-content:space-between;margin:0 .2em .8em}
+.tvhl{display:flex;flex-direction:column;gap:.1em}
+.brand{font-size:.95em;font-weight:600;color:var(--gold)}
+.tvhl h1{margin:0;font-size:2.4em;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+#dte{font-size:1.25em;color:rgba(255,255,255,.55);font-weight:500}
+#clk{display:flex;align-items:baseline;gap:.12em;font-size:3.9em;font-weight:200;letter-spacing:-.04em;line-height:1}
+#clk small{font-size:.3em;font-weight:600;color:var(--gold);letter-spacing:0}
+.tvg{flex:1 1 0;min-height:0;display:grid;grid-template-columns:25fr 46fr 29fr;gap:1.6em}
+.col{display:flex;flex-direction:column;gap:1.5em;min-height:0}
+.card{background:rgba(255,255,255,.075);border-radius:1.7em;padding:1.1em 1.3em;box-shadow:0 .4em 1.6em rgba(0,0,0,.35);transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,box-shadow .22s;outline:none;overflow:hidden;min-height:0}
+.card:focus{transform:scale(1.035);background:rgba(255,255,255,.15);box-shadow:0 1.8em 3.4em rgba(0,0,0,.7),0 0 0 .12em rgba(216,182,90,.55);z-index:3}
+.card h3{margin:0 0 .55em;font-size:1.1em;font-weight:600;color:rgba(255,255,255,.6);display:flex;justify-content:space-between}
+.card h3 span{color:var(--gold);font-weight:700}
+.fam{display:flex;justify-content:space-around;gap:.4em;padding:1em .6em}
+.mem{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.2em;flex:1;min-width:0}
+.ph{display:grid;place-items:center;border-radius:50%;width:4.6vw;height:4.6vw;font-size:1.9vw;font-weight:700;background:linear-gradient(160deg,#3a3a3e,#151517);color:#fff;box-shadow:0 .6em 1.2em rgba(0,0,0,.5),0 0 0 .14vw var(--c)}
+.mem b{font-size:1.15em;font-weight:600;margin-top:.35em}
+.mem span:last-child{font-size:.8em;color:rgba(255,255,255,.5);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#trip{background:linear-gradient(135deg,#f0d38a 0%,#d8b65a 45%,#a37f22 100%);color:#0b0b0d;flex:0 0 auto}
+#trip h3{color:rgba(0,0,0,.55)}
+.trip{display:flex;align-items:center;gap:.7em}.trip .fl{font-size:2.6em}.trip div{flex:1;min-width:0}.trip b{display:block;font-size:1.6em}.trip span{color:rgba(0,0,0,.6)}
+.trip em{font-style:normal;font-size:2.6em;font-weight:800;text-align:center;line-height:1}.trip em small{display:block;font-size:.32em;color:rgba(0,0,0,.55);font-weight:500}
+#bd{flex:1 1 0}
+.r{display:flex;align-items:center;gap:.7em;padding:.32em 0;border-bottom:1px solid rgba(255,255,255,.07)}.r:last-child{border-bottom:0}
+.r .t{flex:0 0 6.4em;font-size:.92em;color:rgba(255,255,255,.5);position:relative;padding-left:.9em}
+.r .t::before{content:"";position:absolute;left:0;top:.25em;bottom:.25em;width:.28em;border-radius:.2em;background:var(--c,var(--gold))}
+.r .t b{display:block;color:#fff;font-size:1.05em}
+.r .n{flex:1;font-size:1.18em;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r .who{display:flex}.r .who i{display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;font-style:normal;font-size:.75em;font-weight:700;background:#222;box-shadow:0 0 0 .12em var(--c);margin-left:-.25em}
+.mut{color:rgba(255,255,255,.45);margin:.3em 0}
+.month{flex:1 1 0;display:flex;flex-direction:column}
+.month h2{margin:0 0 .5em;font-size:1.9em;font-weight:700;letter-spacing:-.02em}
+.cal{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(6,minmax(0,1fr));gap:.35em}
+.cal .dw{text-align:center;font-size:.85em;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.tc{background:rgba(255,255,255,.05);border-radius:.85em;padding:.35em .45em;display:flex;flex-direction:column;gap:.12em;overflow:hidden;min-height:0}
+.tc.out{opacity:.3}.tc.hol{background:rgba(255,255,255,.09)}.tc.tr{background:rgba(216,182,90,.16)}
+.tc.now{background:#fff;color:#000;box-shadow:0 .5em 1.2em rgba(0,0,0,.5)}.tc.now .te{color:#000}.tc.now .tb{color:#8a6a12}
+.tc .dn{font-size:1.1em;font-weight:600;line-height:1.15}
+.tc .tb{font-size:.78em;font-weight:600;color:#f3d57c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .te{font-size:.74em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:.22em solid var(--c);padding-left:.35em;color:rgba(255,255,255,.85)}
+.tc .tm{font-size:.7em;opacity:.6}
+.split{flex:1 1 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1em}
+.li{padding:.28em 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}.li small{color:rgba(255,255,255,.55)}.li.gone small{color:#ff7a70}.li.soon small{color:#f3d57c}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:1em;font-size:.85em;color:rgba(255,255,255,.35)}
+.btn{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:2em;padding:.6em 1.3em;font:inherit;font-weight:600;cursor:pointer;transition:transform .18s,background .18s,color .18s;outline:none}
+.btn:focus,.btn:hover{background:#fff;color:#000;transform:scale(1.08);box-shadow:0 .8em 1.6em rgba(0,0,0,.6)}
+/* lock */
+#lock{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#000}
+#lock::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 45% at 50% 0%,rgba(216,182,90,.22),transparent 70%)}
+.lk{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.1em;text-align:center;padding:2em}
+.lk h1{margin:0;font-size:3em;letter-spacing:-.03em}
+.step{margin:0;font-size:1.3em;color:rgba(255,255,255,.75);max-width:34em;line-height:1.45}.step b{color:#fff}
+#pcode{font-size:6.5em;font-weight:300;letter-spacing:.12em;background:rgba(255,255,255,.08);border-radius:.25em;padding:.08em .4em;font-variant-numeric:tabular-nums;line-height:1.1;min-width:5em}
+.qrw{display:flex;align-items:center;gap:1em;color:rgba(255,255,255,.55)}
+#qr{width:8em;height:8em;background:#fff;border-radius:1em;padding:.5em}#qr:empty{display:none}#qr svg{width:100%;height:100%;display:block}
+#pst{margin:0;font-size:1.05em;color:rgba(255,255,255,.55);min-height:1.4em}
+#lmsg{margin:0;font-size:1.15em;color:#f3d57c;min-height:1.4em}
+.rem{font-size:1.05em;color:rgba(255,255,255,.7);display:flex;gap:.5em;align-items:center}.rem input{width:1.2em;height:1.2em}
+@media (max-aspect-ratio:4/3){body{font-size:14px;overflow:auto}html,body{overflow:auto}#app{position:static;min-height:100%}.tvg{grid-template-columns:1fr}.ph{width:56px;height:56px;font-size:22px}#pcode{font-size:44px}}
+</style></head>
+<body>
+<div id="app" hidden>
+  <div class="tvhead"><div class="tvhl"><span class="brand">Family wall</span><h1 id="hi">Good evening</h1><span id="dte"></span></div><b id="clk"></b></div>
+  <div class="tvg">
+    <div class="col"><div class="card fam" id="fam" tabindex="0"></div><div class="card" id="trip" tabindex="0"></div><div class="card" id="bd" tabindex="0"></div></div>
+    <div class="col"><div class="card month" tabindex="0"><h2 id="mt"></h2><div class="cal" id="cal"></div></div></div>
+    <div class="col"><div class="card" id="today" tabindex="0"></div><div class="card" id="week" tabindex="0"></div><div class="card split" tabindex="0"><div id="shop"></div><div id="kit"></div></div></div>
+  </div>
+  <div class="foot"><span id="upd"></span><button class="btn" id="switch">🔒 Lock / switch profile</button></div>
+</div>
+<div id="lock">
+  <div class="lk">
+    <div class="brand" style="font-size:1.2em">Family wall</div>
+    <h1>Connect this TV</h1>
+    <p class="step">On your phone open the Family wall → <b>More → Settings → TV screens → Connect a TV</b> and type:</p>
+    <div id="pcode">Loading…</div>
+    <div class="qrw"><div id="qr"></div><span>or scan with your phone camera</span></div>
+    <p id="pst"></p>
+    <label class="rem"><input type="checkbox" id="rem" checked> Remember on this TV</label>
+    <p id="lmsg"></p>
+  </div>
+</div>
+<script>(function() {
+  function d(o, n, f) {
+    if (!o[n]) try {
+      Object.defineProperty(o, n, { value: f, configurable: true, writable: true });
+    } catch (e) {
+      o[n] = f;
+    }
+  }
+  var S = String.prototype, A = Array.prototype;
+  d(S, "padStart", function(l, c) {
+    var s = String(this);
+    c = c === void 0 ? " " : String(c);
+    while (s.length < l) s = c + s;
+    return s.slice(s.length - Math.max(l, String(this).length));
+  });
+  d(S, "padEnd", function(l, c) {
+    var s = String(this);
+    c = c === void 0 ? " " : String(c);
+    while (s.length < l) s += c;
+    return s.slice(0, Math.max(l, String(this).length));
+  });
+  d(S, "replaceAll", function(a, b) {
+    return typeof a === "string" ? this.split(a).join(b) : this.replace(a, b);
+  });
+  d(S, "trimStart", function() {
+    return this.replace(/^\s+/, "");
+  });
+  d(S, "trimEnd", function() {
+    return this.replace(/\s+$/, "");
+  });
+  d(A, "flat", function(n) {
+    n = n === void 0 ? 1 : n;
+    return n < 1 ? A.slice.call(this) : A.reduce.call(this, function(r, x) {
+      return r.concat(Array.isArray(x) ? x.flat(n - 1) : x);
+    }, []);
+  });
+  d(A, "flatMap", function(f, t) {
+    return A.map.call(this, f, t).flat();
+  });
+  d(A, "at", function(i) {
+    i = Math.trunc(i) || 0;
+    if (i < 0) i += this.length;
+    return this[i];
+  });
+  d(Object, "entries", function(o) {
+    return Object.keys(o).map(function(k) {
+      return [k, o[k]];
+    });
+  });
+  d(Object, "values", function(o) {
+    return Object.keys(o).map(function(k) {
+      return o[k];
+    });
+  });
+  d(Object, "fromEntries", function(it) {
+    var o = {};
+    Array.from(it).forEach(function(p) {
+      o[p[0]] = p[1];
+    });
+    return o;
+  });
+  if (window.NodeList) d(NodeList.prototype, "forEach", A.forEach);
+  if (window.Element) {
+    d(Element.prototype, "matches", Element.prototype.webkitMatchesSelector || Element.prototype.msMatchesSelector);
+    d(Element.prototype, "closest", function(s) {
+      var e = this;
+      while (e && e.nodeType === 1) {
+        if (e.matches(s)) return e;
+        e = e.parentElement;
+      }
+      return null;
+    });
+  }
+  if (window.Promise) d(Promise, "allSettled", function(ps) {
+    return Promise.all(Array.from(ps).map(function(p) {
+      return Promise.resolve(p).then(function(v) {
+        return { status: "fulfilled", value: v };
+      }, function(r) {
+        return { status: "rejected", reason: r };
+      });
+    }));
+  });
+  d(window, "queueMicrotask", function(f) {
+    Promise.resolve().then(f);
+  });
+  d(window, "structuredClone", function(v) {
+    return JSON.parse(JSON.stringify(v));
+  });
+})();
+</script>
+<script src="qrcode.js"></script>
+<script>var SB = "https://jsklruulrnqsoefpemqr.supabase.co", KEY = "sb_publishable_hE6oABHHcSe5SSPCXpMRJg_gVaGOYTT";
+var WALL = "https://claude.ai/artifact/FEzVC848KDFqU4PucYEU5F";
+const M = [{ id: "okko", n: "Okko", c: "var(--okko)" }, { id: "hamda", n: "Hamda", c: "var(--hamda)" }, { id: "luai", n: "Luai", c: "var(--luai)" }, { id: "isra", n: "Isra", c: "var(--isra)" }];
+const MM = {};
+M.forEach((m) => MM[m.id] = m);
+MM.all = { id: "all", n: "Everyone", c: "var(--all)" };
+const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const CATI = { "Fresh produce": "\u{1F34E}", "Vegetables": "\u{1F955}", "Dairy & chilled": "\u{1F95B}", "Meat & frozen": "\u{1F357}", "Frozen food": "\u{1F9CA}", "Prepared food": "\u{1F371}", "Bakery": "\u{1F35E}", "Pasta & grains": "\u{1F35D}", "Baking & basics": "\u{1F9C2}", "Oils": "\u{1FAD2}", "Canned & jarred": "\u{1F96B}", "Drinks": "\u2615", "Spices & seasonings": "\u{1F336}\uFE0F", "Sauces & condiments": "\u{1F36F}", "Breakfast & snacks": "\u{1F963}", "Household": "\u{1F9FB}", "Other": "\u{1F4E6}" };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const pad = (n) => ("0" + n).slice(-2);
+const ymd = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const pd = (s) => {
+  const a = s.split("-").map(Number);
+  return new Date(a[0], a[1] - 1, a[2]);
+};
+const addD = (d, n) => {
+  const x = new Date(d);
+  x.setDate(x.getDate() + n);
+  return x;
+};
+const today0 = () => {
+  const t = /* @__PURE__ */ new Date();
+  return new Date(t.getFullYear(), t.getMonth(), t.getDate());
+};
+const sow = (d) => addD(new Date(d.getFullYear(), d.getMonth(), d.getDate()), -d.getDay());
+const t12 = (s) => {
+  if (!s) return "";
+  let a = s.split(":").map(Number), h = a[0], m = a[1];
+  const ap = h >= 12 ? "p" : "a";
+  h = h % 12 || 12;
+  return h + (m ? ":" + pad(m) : "") + ap;
+};
+const colorOf = (i) => i.h ? "var(--hol)" : (MM[(i.w || [])[0]] || {}).c || "var(--all)";
+const b64 = (u) => {
+  u = new Uint8Array(u);
+  let s = "";
+  for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+  return btoa(s);
+};
+const ub64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const hex = (u) => Array.from(u).map((x) => ("0" + x.toString(16)).slice(-2)).join("");
+function store(k, v) {
+  try {
+    v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v);
+  } catch (e) {
+  }
+}
+function load(k) {
+  try {
+    return localStorage.getItem(k);
+  } catch (e) {
+    return null;
+  }
+}
+async function rpc(id) {
+  const r = await fetch(SB + "/rest/v1/rpc/wall_tv_get", { method: "POST", headers: { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_id: id }), cache: "no-store" });
+  if (!r.ok) throw new Error("server " + r.status);
+  return r.json();
+}
+async function pairKeys(P2) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(P2), "PBKDF2", false, ["deriveBits"]);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode("family-wall-pair-v1"), iterations: 2e4, hash: "SHA-256" }, base, 384));
+  return { id: "p" + hex(bits.slice(0, 16)), key: await crypto.subtle.importKey("raw", bits.slice(16, 48), "AES-GCM", false, ["decrypt"]) };
+}
+async function decK(doc, key) {
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: ub64(doc.iv) }, key, ub64(doc.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+let P = null, pollT = null, cdT = null, exp = 0, prof = null, profKey = null, SNAP = null, profT = null, lastAt = 0;
+function stopPair() {
+  clearInterval(pollT);
+  clearInterval(cdT);
+  pollT = cdT = null;
+}
+async function newPair() {
+  stopPair();
+  let r = 0;
+  try {
+    r = crypto.getRandomValues(new Uint32Array(1))[0];
+  } catch (e) {
+    r = Math.floor(Math.random() * 4294967295);
+  }
+  P = ("00000000" + r % 1e8).slice(-8);
+  exp = Date.now() + 10 * 6e4;
+  $("pcode").textContent = P.slice(0, 4) + " " + P.slice(4);
+  try {
+    if (typeof qrcode === "function") {
+      const q = qrcode(0, "M");
+      q.addData(WALL + "#pair=" + P);
+      q.make();
+      $("qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    }
+  } catch (e) {
+  }
+  cdT = setInterval(() => {
+    const left = Math.max(0, Math.round((exp - Date.now()) / 1e3));
+    $("pst").textContent = "Waiting for your phone\u2026 new code in " + Math.floor(left / 60) + ":" + pad(left % 60);
+    if (!left) newPair();
+  }, 1e3);
+  if (!(window.crypto && crypto.subtle)) {
+    $("lmsg").textContent = "This TV browser can\u2019t do secure connections (no Web Crypto). Try another browser on the TV.";
+    return;
+  }
+  const me = P;
+  let k;
+  try {
+    k = await pairKeys(P);
+  } catch (e) {
+    $("lmsg").textContent = "Problem on this TV: " + e.message;
+    return;
+  }
+  if (me !== P) return;
+  pollT = setInterval(async () => {
+    if (me !== P) return;
+    try {
+      const d = await rpc(k.id);
+      if (d && d.ct) {
+        const x = await decK(d, k.key);
+        if (x && x.id && x.raw) {
+          stopPair();
+          attach(x, true);
+        }
+      }
+      $("lmsg").textContent = "";
+    } catch (e) {
+      $("lmsg").textContent = "Can\u2019t reach the server (" + e.message + "). Check the TV\u2019s internet.";
+    }
+  }, 3e3);
+}
+async function attach(x, remember) {
+  try {
+    profKey = await crypto.subtle.importKey("raw", ub64(x.raw), "AES-GCM", false, ["decrypt"]);
+  } catch (e) {
+    showLock("That didn\u2019t work. Try again.");
+    return;
+  }
+  prof = x;
+  const d = await rpc(x.id).catch(() => null);
+  if (!d || !d.ct) {
+    store("wallTvKey", null);
+    showLock("That profile isn\u2019t available any more.");
+    return;
+  }
+  try {
+    SNAP = await decK(d, profKey);
+    lastAt = d.at || 0;
+  } catch (e) {
+    store("wallTvKey", null);
+    showLock("That didn\u2019t work. Try again.");
+    return;
+  }
+  if (remember && $("rem").checked) store("wallTvKey", JSON.stringify({ id: x.id, raw: x.raw }));
+  $("lock").hidden = true;
+  $("app").hidden = false;
+  render();
+  setTimeout(() => $("trip").focus(), 80);
+  clearInterval(profT);
+  profT = setInterval(refresh, 6e4);
+}
+async function refresh() {
+  if (!prof) return;
+  try {
+    const d = await rpc(prof.id);
+    if (!d) {
+      store("wallTvKey", null);
+      showLock("This profile was removed.");
+      return;
+    }
+    if (d.at !== lastAt) {
+      SNAP = await decK(d, profKey);
+      lastAt = d.at;
+    }
+    render();
+  } catch (e) {
+    render();
+  }
+}
+function showLock(msg) {
+  prof = null;
+  SNAP = null;
+  clearInterval(profT);
+  $("app").hidden = true;
+  $("lock").hidden = false;
+  $("lmsg").textContent = msg || "";
+  newPair();
+}
+$("switch").addEventListener("click", () => {
+  store("wallTvKey", null);
+  showLock();
+});
+function items() {
+  return (SNAP.items || []).map((x) => ({ date: x.d, t: x.t, s: x.s, e: x.e, ad: x.ad, w: x.w || ["all"], k: x.k, h: x.h, b: x.b, tn: x.tn, tf: x.tf, ts: x.ts }));
+}
+function who(i) {
+  if (i.k === "t" || i.h || i.b) return "";
+  const w = i.w.indexOf("all") >= 0 ? ["okko", "hamda", "luai", "isra"] : i.w;
+  return '<span class="who">' + w.map((x) => MM[x] ? '<i style="--c:' + MM[x].c + '">' + MM[x].n[0] + "</i>" : "").join("") + "</span>";
+}
+function row(i, day) {
+  const d = pd(i.date);
+  return '<div class="r" style="--c:' + colorOf(i) + '"><span class="t">' + (day ? "<b>" + DOW[d.getDay()] + " " + d.getDate() + "</b>" : "") + (i.ad ? i.k === "t" ? "Trip" : "All day" : t12(i.s)) + '</span><span class="n">' + esc(i.t) + "</span>" + who(i) + "</div>";
+}
+function clock(d) {
+  let h = d.getHours();
+  return (h % 12 || 12) + ":" + pad(d.getMinutes()) + "<small>" + (h < 12 ? "AM" : "PM") + "</small>";
+}
+function render() {
+  if (!SNAP) return;
+  const D = SNAP, now = /* @__PURE__ */ new Date(), t0 = today0(), ts = ymd(t0);
+  $("clk").innerHTML = clock(now);
+  $("dte").textContent = now.toLocaleDateString(void 0, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const hr = now.getHours();
+  $("hi").textContent = (hr < 5 ? "Good night" : hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening") + (D.name ? ", " + D.name : "");
+  const all = items(), win = (a2, b) => all.filter((i) => i.date >= ymd(a2) && i.date < ymd(b));
+  const its = win(t0, addD(t0, 60)), todayI = its.filter((i) => i.date === ts);
+  const fam = M.filter((m) => !(D.who && D.who.length) || D.who.indexOf(m.id) >= 0);
+  const nowS = pad(now.getHours()) + ":" + pad(now.getMinutes());
+  $("fam").innerHTML = fam.map((m) => {
+    const l = todayI.filter((i) => !i.h && i.k !== "t" && !i.b && (i.w.indexOf(m.id) >= 0 || i.w.indexOf("all") >= 0));
+    const nx = l.filter((i) => i.ad || !i.e || i.e >= nowS)[0];
+    return '<div class="mem"><span class="ph" style="--c:' + m.c + '">' + m.n[0] + "</span><b>" + m.n + "</b><span>" + (nx ? esc((nx.ad ? "" : t12(nx.s) + " ") + nx.t.replace(/^📅 /, "")) : "Free today") + "</span></div>";
+  }).join("");
+  const up = D.trip;
+  if (up && pd(up.e) >= t0) {
+    const s = pd(up.s), e = pd(up.e), dd = Math.round((s - t0) / 864e5);
+    $("trip").innerHTML = '<h3>\u2708\uFE0F Next trip</h3><div class="trip"><span class="fl">' + esc(up.f) + "</span><div><b>" + esc(up.n) + "</b><span>" + s.getDate() + " " + MON[s.getMonth()].slice(0, 3) + " \u2013 " + e.getDate() + " " + MON[e.getMonth()].slice(0, 3) + " " + e.getFullYear() + "</span></div><em>" + (s <= t0 ? "Now" : dd === 1 ? "Tomorrow" : dd + "<small>days</small>") + "</em></div>";
+  } else $("trip").innerHTML = '<h3>\u2708\uFE0F Next trip</h3><p class="mut" style="color:rgba(0,0,0,.55)">No trip planned yet</p>';
+  const bds = its.filter((i) => i.b).slice(0, 6);
+  $("bd").innerHTML = "<h3>\u{1F382} Birthdays coming up</h3>" + (bds.length ? bds.map((i) => {
+    const d = pd(i.date), dd = Math.round((d - t0) / 864e5);
+    return '<div class="r" style="--c:var(--gold)"><span class="t"><b>' + d.getDate() + " " + MON[d.getMonth()].slice(0, 3) + "</b>" + (dd === 0 ? "Today!" : dd === 1 ? "Tomorrow" : "in " + dd + " days") + '</span><span class="n">' + esc(i.t.replace(/^🎂 /, "")) + "</span></div>";
+  }).join("") : '<p class="mut">' + (D.ppl ? "None in the next 2 months" : "Unlock the family on the wall to show birthdays") + "</p>");
+  const f = new Date(t0.getFullYear(), t0.getMonth(), 1), a = sow(f), mi = win(a, addD(a, 42)), by = {};
+  mi.forEach((i) => (by[i.date] = by[i.date] || []).push(i));
+  $("mt").textContent = MON[f.getMonth()] + " " + f.getFullYear();
+  let c = DOW.map((d) => '<span class="dw">' + d + "</span>").join("");
+  for (let k = 0; k < 42; k++) {
+    const d = addD(a, k), s = ymd(d), l = by[s] || [], tr = l.filter((i) => i.k === "t")[0], ev = l.filter((i) => i.k !== "t");
+    c += '<div class="tc' + (d.getMonth() !== f.getMonth() ? " out" : "") + (s === ts ? " now" : "") + (tr ? " tr" : "") + (l.some((i) => i.h) ? " hol" : "") + '"><span class="dn">' + d.getDate() + "</span>" + (tr ? '<span class="tb">' + esc(tr.tf || "") + " " + esc(tr.tn || "") + "</span>" : "") + ev.slice(0, 2).map((i) => '<span class="te" style="--c:' + colorOf(i) + '">' + esc(i.t.replace(/^📅 /, "")) + "</span>").join("") + (ev.length > 2 ? '<span class="tm">+' + (ev.length - 2) + " more</span>" : "") + "</div>";
+  }
+  $("cal").innerHTML = c;
+  $("today").innerHTML = "<h3>Today</h3>" + (todayI.filter((i) => !i.b).slice(0, 3).map((i) => row(i, false)).join("") || '<p class="mut">Nothing on today</p>');
+  const seen = {};
+  const wk = its.filter((i) => !i.b && i.date > ts && i.date <= ymd(addD(t0, 7))).filter((i) => {
+    if (i.k !== "t") return true;
+    const k = i.tn + i.ts;
+    if (seen[k]) return false;
+    seen[k] = 1;
+    return true;
+  });
+  $("week").innerHTML = "<h3>Next 7 days</h3>" + (wk.slice(0, 4).map((i) => row(i, true)).join("") || '<p class="mut">A quiet week</p>') + (wk.length > 4 ? '<p class="mut">+' + (wk.length - 4) + " more this week</p>" : "");
+  const g = D.groc || [];
+  $("shop").innerHTML = "<h3>\u{1F6D2} To buy <span>" + g.length + "</span></h3>" + (g.slice(0, 10).map((x) => '<div class="li">' + (CATI[x.c] || "\u2022") + " " + esc(x.t) + (x.q ? " <small>" + esc(x.q) + esc(x.u || "") + "</small>" : "") + "</div>").join("") || '<p class="mut">List is empty</p>');
+  const kt = D.kit || [];
+  $("kit").innerHTML = "<h3>\u{1F95B} Use soon <span>" + kt.length + "</span></h3>" + (kt.slice(0, 10).map((o) => '<div class="li ' + esc(o.cl) + '">' + (CATI[o.c] || "\u2022") + " " + esc(o.t) + " <small>" + (o.est ? "~ " : "") + esc(o.l) + "</small></div>").join("") || '<p class="mut">Nothing expiring</p>');
+  const ago = Math.round((Date.now() - (D.at || Date.now())) / 6e4);
+  $("upd").textContent = (D.name || "Private") + " profile \xB7 synced " + (ago < 1 ? "just now" : ago < 60 ? ago + " min ago" : ago < 1440 ? Math.round(ago / 60) + " h ago" : Math.round(ago / 1440) + " days ago") + (ago > 180 ? " \u2014 open the wall on your phone to refresh" : "");
+}
+setInterval(() => {
+  const n = /* @__PURE__ */ new Date();
+  if (!$("app").hidden) {
+    $("clk").innerHTML = clock(n);
+    if (n.getSeconds() < 2) {
+      render();
+      const s = n.getMinutes() % 4;
+      $("app").style.transform = "translate(" + [0, 2, 0, -2][s] + "px," + [0, 0, 2, 0][s] + "px)";
+    }
+  }
+}, 1e3);
+document.addEventListener("keydown", (e) => {
+  const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (!dir) return;
+  const els = Array.from(document.querySelectorAll('button,[tabindex="0"],input')).filter((el) => el.offsetParent !== null);
+  if (!els.length) return;
+  const a = document.activeElement;
+  if (els.indexOf(a) < 0) {
+    els[0].focus();
+    e.preventDefault();
+    return;
+  }
+  const r = a.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  let best = null, bd = 1e9;
+  els.forEach((el) => {
+    if (el === a) return;
+    const q = el.getBoundingClientRect(), dx = q.left + q.width / 2 - cx, dy = q.top + q.height / 2 - cy, al = dx * dir[0] + dy * dir[1];
+    if (al <= 4) return;
+    const s = al + (Math.abs(dx * dir[1]) + Math.abs(dy * dir[0])) * 2.2;
+    if (s < bd) {
+      bd = s;
+      best = el;
+    }
+  });
+  if (best) {
+    best.focus();
+    e.preventDefault();
+  }
+});
+try {
+  navigator.wakeLock && navigator.wakeLock.request("screen").catch(() => {
+  });
+} catch (e) {
+}
+(function() {
+  let x = null;
+  try {
+    x = JSON.parse(load("wallTvKey") || "null");
+  } catch (e) {
+  }
+  if (x && x.id && x.raw) {
+    $("pcode").textContent = "Opening\u2026";
+    attach(x, true);
+  } else newPair();
+})();
+</script>
+</body></html>
